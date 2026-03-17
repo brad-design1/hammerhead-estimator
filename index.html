@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hammerhead Concrete | Job Estimator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --accent: #ed8936;
+            --accent-hover: #dd6b20;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #475569;
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1e1b4b 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 24px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(237, 137, 54, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .logo-section {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo-icon {
+            font-size: 48px;
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+        
+        .header .tagline {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(237, 137, 54, 0.2);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-top: 15px;
+            border: 1px solid rgba(237, 137, 54, 0.3);
+        }
+        
+        /* Main Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 968px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .card-header i {
+            font-size: 24px;
+            color: var(--accent);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(237, 137, 54, 0.1);
+            border-radius: 12px;
+        }
+        
+        .card-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .form-group label i {
+            color: var(--accent);
+            font-size: 14px;
+        }
+        
+        /* Select Styling */
+        select, input[type="number"] {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-input);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        select:hover, input[type="number"]:hover {
+            border-color: var(--accent);
+        }
+        
+        select:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(237, 137, 54, 0.2);
+        }
+        
+        /* Job Type Cards */
+        .job-type-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .job-type-card {
+            background: var(--bg-input);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .job-type-card:hover {
+            border-color: var(--accent);
+            background: rgba(237, 137, 54, 0.1);
+        }
+        
+        .job-type-card.active {
+            border-color: var(--accent);
+            background: rgba(237, 137, 54, 0.15);
+            box-shadow: 0 0 0 3px rgba(237, 137, 54, 0.2);
+        }
+        
+        .job-type-card i {
+            font-size: 24px;
+            color: var(--accent);
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .job-type-card span {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        /* Checkbox Styling */
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .checkbox-card {
+            background: var(--bg-input);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .checkbox-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .checkbox-card.active {
+            border-color: var(--accent);
+            background: rgba(237, 137, 54, 0.15);
+        }
+        
+        .checkbox-card input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+        
+        .checkbox-card .checkbox-content {
+            flex: 1;
+        }
+        
+        .checkbox-card .checkbox-title {
+            font-weight: 600;
+            font-size: 0.875rem;
+            display: block;
+        }
+        
+        .checkbox-card .checkbox-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Calculate Button */
+        .calculate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            box-shadow: 0 10px 30px -10px rgba(237, 137, 54, 0.5);
+        }
+        
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px -10px rgba(237, 137, 54, 0.6);
+        }
+        
+        .calculate-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Results Section */
+        .results-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, #0f172a 100%);
+            border: 2px solid var(--accent);
+            display: none;
+        }
+        
+        .results-card.show {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .price-display {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(237, 137, 54, 0.1) 0%, rgba(237, 137, 54, 0.05) 100%);
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(237, 137, 54, 0.3);
+        }
+        
+        .price-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+        }
+        
+        .price-amount {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+        
+        .price-per-sqft {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Line Items */
+        .line-items {
+            margin-bottom: 20px;
+        }
+        
+        .line-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s ease;
+        }
+        
+        .line-item:hover {
+            background: rgba(255, 255, 255, 0.02);
+            margin: 0 -15px;
+            padding-left: 15px;
+            padding-right: 15px;
+            border-radius: 8px;
+        }
+        
+        .line-item:last-child {
+            border-bottom: none;
+        }
+        
+        .line-item-details {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .line-item-label {
+            font-weight: 600;
+            font-size: 0.9375rem;
+        }
+        
+        .line-item-sublabel {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        
+        .line-item-value {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .line-item.hidden {
+            display: none;
+        }
+        
+        /* Totals */
+        .totals-section {
+            background: var(--bg-input);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 0.9375rem;
+        }
+        
+        .total-row.subtotal {
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 10px;
+            padding-bottom: 15px;
+        }
+        
+        .total-row.final {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            padding-top: 15px;
+            border-top: 2px solid var(--accent);
+            margin-top: 10px;
+        }
+        
+        /* Profit Analysis */
+        .profit-card {
+            background: linear-gradient(135deg, rgba(56, 161, 105, 0.1) 0%, rgba(56, 161, 105, 0.05) 100%);
+            border: 1px solid rgba(56, 161, 105, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .profit-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .profit-header i {
+            color: var(--success);
+            font-size: 20px;
+        }
+        
+        .profit-header h4 {
+            color: var(--success);
+            font-size: 1rem;
+        }
+        
+        .profit-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .metric {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+        
+        .margin-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+        
+        .margin-good {
+            background: rgba(56, 161, 105, 0.2);
+            color: var(--success);
+        }
+        
+        .margin-warning {
+            background: rgba(214, 158, 46, 0.2);
+            color: var(--warning);
+        }
+        
+        .margin-danger {
+            background: rgba(229, 62, 62, 0.2);
+            color: var(--danger);
+        }
+        
+        /* Helper Info */
+        .helper-card {
+            background: linear-gradient(135deg, rgba(66, 153, 225, 0.1) 0%, rgba(66, 153, 225, 0.05) 100%);
+            border: 1px solid rgba(66, 153, 225, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .helper-card.show {
+            display: block;
+        }
+        
+        .helper-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .helper-header i {
+            color: #4299e1;
+        }
+        
+        .helper-header h4 {
+            color: #4299e1;
+        }
+        
+        .helper-card p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 25px;
+        }
+        
+        .action-btn {
+            padding: 14px;
+            background: var(--bg-input);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .action-btn:hover {
+            border-color: var(--accent);
+            background: rgba(237, 137, 54, 0.1);
+        }
+        
+        /* Tips Section */
+        .tips-card {
+            margin-top: 30px;
+            background: linear-gradient(135deg, rgba(214, 158, 46, 0.1) 0%, rgba(214, 158, 46, 0.05) 100%);
+            border: 1px solid rgba(214, 158, 46, 0.3);
+        }
+        
+        .tips-card .card-header i {
+            color: var(--warning);
+        }
+        
+        .tips-list {
+            list-style: none;
+        }
+        
+        .tips-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.875rem;
+        }
+        
+        .tips-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .tips-list li i {
+            color: var(--warning);
+            margin-top: 3px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .footer .brand {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+            
+            .calculate-btn, .action-buttons {
+                display: none;
+            }
+            
+            .header {
+                background: #1a365d;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+        
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 1.75rem;
+            }
+            
+            .job-type-grid, .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .price-amount {
+                font-size: 2.5rem;
+            }
+            
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .profit-metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <i class="fas fa-hammer logo-icon"></i>
+                <h1>Hammerhead Concrete</h1>
+                <p class="tagline">Professional Job Estimator</p>
+                <div class="badge">
+                    <i class="fas fa-shield-alt"></i>
+                    100% Transparent Pricing
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Left Column: Inputs -->
+            <div class="left-column">
+                <!-- Job Details Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h2>Job Details</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-home"></i> Select Job Type</label>
+                        <div class="job-type-grid">
+                            <div class="job-type-card active" data-value="driveway" onclick="selectJobType(this)">
+                                <i class="fas fa-road"></i>
+                                <span>Driveway</span>
+                            </div>
+                            <div class="job-type-card" data-value="sidewalk" onclick="selectJobType(this)">
+                                <i class="fas fa-walking"></i>
+                                <span>Sidewalk</span>
+                            </div>
+                            <div class="job-type-card" data-value="patio-basic" onclick="selectJobType(this)">
+                                <i class="fas fa-umbrella-beach"></i>
+                                <span>Basic Patio</span>
+                            </div>
+                            <div class="job-type-card" data-value="patio-stamped" onclick="selectJobType(this)">
+                                <i class="fas fa-stamp"></i>
+                                <span>Stamped Patio</span>
+                            </div>
+                            <div class="job-type-card" data-value="foundation" onclick="selectJobType(this)">
+                                <i class="fas fa-building"></i>
+                                <span>Foundation</span>
+                            </div>
+                            <div class="job-type-card" data-value="retaining-wall" onclick="selectJobType(this)">
+                                <i class="fas fa-border-all"></i>
+                                <span>Retaining Wall</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label><i class="fas fa-ruler-combined"></i> Square Footage</label>
+                            <input type="number" id="squareFeet" placeholder="500" min="1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-layer-group"></i> Thickness</label>
+                            <select id="thickness">
+                                <option value="4">4" Standard</option>
+                                <option value="5">5"</option>
+                                <option value="6">6" Heavy Duty</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                        <div class="form-group">
+                            <label><i class="fas fa-cube"></i> Concrete Strength</label>
+                            <select id="concretePsi">
+                                <option value="4000">4,000 PSI</option>
+                                <option value="5000">5,000 PSI (+$20/yd)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-users"></i> Crew Size</label>
+                            <select id="crewSize">
+                                <option value="1">Just Dain (Solo)</option>
+                                <option value="2">Dain + 1 Helper</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Material Costs Card -->
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-header">
+                        <i class="fas fa-dollar-sign"></i>
+                        <h2>Your Material Costs</h2>
+                    </div>
+                    
+                    <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label><i class="fas fa-cube"></i> Concrete ($/yd)</label>
+                            <input type="number" id="concreteCostPerYard" value="165" min="1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-percentage"></i> Tax Rate (%)</label>
+                            <input type="number" id="taxRate" value="8.25" min="0" max="20" step="0.01">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                        <div class="form-group">
+                            <label><i class="fas fa-tools"></i> Rebar ($/ft)</label>
+                            <input type="number" id="rebarCostPerFt" value="0.80" min="0.01" step="0.01">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-mountain"></i> Gravel ($/ton)</label>
+                            <input type="number" id="gravelCostPerTon" value="30" min="1">
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 15px; padding: 12px; background: rgba(237, 137, 54, 0.1); border-radius: 8px; border-left: 3px solid var(--accent);">
+                        <p style="font-size: 0.875rem; color: var(--text-secondary);">
+                            <i class="fas fa-info-circle" style="color: var(--accent); margin-right: 8px;"></i>
+                            Enter your actual supplier costs. These save automatically for future estimates.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Manual Override Card -->
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-header">
+                        <i class="fas fa-edit"></i>
+                        <h2>Manual Overrides (Optional)</h2>
+                    </div>
+                    
+                    <div class="checkbox-card" onclick="toggleCheckbox(this, 'useManualOverrides')" style="margin-bottom: 15px;">
+                        <input type="checkbox" id="useManualOverrides">
+                        <div class="checkbox-content">
+                            <span class="checkbox-title">Use Manual Measurements</span>
+                            <span class="checkbox-desc">Override calculated values</span>
+                        </div>
+                    </div>
+                    
+                    <div id="manualOverrideFields" style="opacity: 0.5; pointer-events: none;">
+                        <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label><i class="fas fa-ruler"></i> Forms Linear Ft</label>
+                                <input type="number" id="manualForms" placeholder="Auto" min="0">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-tools"></i> Rebar Linear Ft</label>
+                                <input type="number" id="manualRebar" placeholder="Auto" min="0">
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 15px; padding: 10px; background: rgba(56, 161, 105, 0.1); border-radius: 8px; border-left: 3px solid var(--success);">
+                            <p style="font-size: 0.8rem; color: var(--text-secondary);">
+                                <i class="fas fa-lightbulb" style="color: var(--success); margin-right: 6px;"></i>
+                                For L-shapes, long walkways, or curves — measure actual perimeter and rebar needed.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Complexity Factors Card -->
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-header">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h2>Complexity Factors</h2>
+                    </div>
+                    
+                    <div class="checkbox-grid">
+                        <div class="checkbox-card" onclick="toggleCheckbox(this, 'removal')">
+                            <input type="checkbox" id="removal">
+                            <div class="checkbox-content">
+                                <span class="checkbox-title">Removal Needed</span>
+                                <span class="checkbox-desc">+$1-2/sq ft</span>
+                            </div>
+                        </div>
+                        
+                        <div class="checkbox-card" onclick="toggleCheckbox(this, 'tightAccess')">
+                            <input type="checkbox" id="tightAccess">
+                            <div class="checkbox-content">
+                                <span class="checkbox-title">Tight Access</span>
+                                <span class="checkbox-desc">+15%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="checkbox-card" onclick="toggleCheckbox(this, 'steepSlope')">
+                            <input type="checkbox" id="steepSlope">
+                            <div class="checkbox-content">
+                                <span class="checkbox-title">Steep Slope >5%</span>
+                                <span class="checkbox-desc">+10-20%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Add-ons Card -->
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-header">
+                        <i class="fas fa-plus-circle"></i>
+                        <h2>Add-Ons</h2>
+                    </div>
+                    
+                    <div class="checkbox-grid">
+                        <div class="checkbox-card" onclick="toggleCheckbox(this, 'stamped')">
+                            <input type="checkbox" id="stamped">
+                            <div class="checkbox-content">
+                                <span class="checkbox-title">Stamped Finish</span>
+                                <span class="checkbox-desc">+$4-6/sq ft</span>
+                            </div>
+                        </div>
+                        
+                        <div class="checkbox-card" onclick="toggleCheckbox(this, 'stained')">
+                            <input type="checkbox" id="stained">
+                            <div class="checkbox-content">
+                                <span class="checkbox-title">Stained Finish</span>
+                                <span class="checkbox-desc">+$2-3/sq ft</span>
+                            </div>
+                        </div>
+                        
+                        <div class="checkbox-card" onclick="toggleCheckbox(this, 'sealer')">
+                            <input type="checkbox" id="sealer">
+                            <div class="checkbox-content">
+                                <span class="checkbox-title">Professional Sealer</span>
+                                <span class="checkbox-desc">+$0.45/sq ft</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Calculate Button -->
+                <button class="calculate-btn" onclick="calculateEstimate()">
+                    <i class="fas fa-calculator"></i>
+                    Calculate Estimate
+                </button>
+            </div>
+            
+            <!-- Right Column: Results -->
+            <div class="right-column">
+                <!-- Results Card -->
+                <div class="card results-card" id="results">
+                    <div class="card-header">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <h2>Estimate Breakdown</h2>
+                    </div>
+                    
+                    <div class="price-display">
+                        <div class="price-label">Total Customer Price</div>
+                        <div class="price-amount" id="totalPrice">$0</div>
+                        <div class="price-per-sqft">$<span id="pricePerSqft">0</span> per sq ft</div>
+                    </div>
+                    
+                    <div class="line-items">
+                        <div class="line-item">
+                            <div class="line-item-details">
+                                <span class="line-item-label">Concrete</span>
+                                <span class="line-item-sublabel"><span id="yardsDisplay">0</span> yards @ $<span id="concretePriceDisplay">160</span>/yd</span>
+                            </div>
+                            <span class="line-item-value" id="concreteCost">$0</span>
+                        </div>
+                        
+                        <div class="line-item">
+                            <div class="line-item-details">
+                                <span class="line-item-label">Rebar & Reinforcement</span>
+                                <span class="line-item-sublabel" id="rebarSublabel"></span>
+                            </div>
+                            <span class="line-item-value" id="rebarCost">$0</span>
+                        </div>
+                        
+                        <div class="line-item">
+                            <div class="line-item-details">
+                                <span class="line-item-label">Gravel Base</span>
+                            </div>
+                            <span class="line-item-value" id="gravelCost">$0</span>
+                        </div>
+                        
+                        <div class="line-item">
+                            <div class="line-item-details">
+                                <span class="line-item-label">Forms & Lumber</span>
+                                <span class="line-item-sublabel" id="formsSublabel"></span>
+                            </div>
+                            <span class="line-item-value" id="formsCost">$0</span>
+                        </div>
+                        
+                        <div class="line-item">
+                            <div class="line-item-details">
+                                <span class="line-item-label">Control Joints</span>
+                            </div>
+                            <span class="line-item-value" id="jointsCost">$0</span>
+                        </div>
+                        
+                        <div class="line-item hidden" id="stampedLine">
+                            <div class="line-item-details">
+                                <span class="line-item-label">Stamped Finish</span>
+                            </div>
+                            <span class="line-item-value" id="stampedCost">$0</span>
+                        </div>
+                        
+                        <div class="line-item hidden" id="stainedLine">
+                            <div class="line-item-details">
+                                <span class="line-item-label">Stained Finish</span>
+                            </div>
+                            <span class="line-item-value" id="stainedCost">$0</span>
+                        </div>
+                        
+                        <div class="line-item hidden" id="sealerLine">
+                            <div class="line-item-details">
+                                <span class="line-item-label">Professional Sealer</span>
+                            </div>
+                            <span class="line-item-value" id="sealerCost">$0</span>
+                        </div>
+                        
+                        <div class="line-item hidden" id="removalLine">
+                            <div class="line-item-details">
+                                <span class="line-item-label">Existing Removal</span>
+                            </div>
+                            <span class="line-item-value" id="removalCost">$0</span>
+                        </div>
+                        
+                        <div class="line-item hidden" id="shortLoadLine">
+                            <div class="line-item-details">
+                                <span class="line-item-label">Short-Load Fee</span>
+                                <span class="line-item-sublabel">Orders under 6 yards</span>
+                            </div>
+                            <span class="line-item-value" id="shortLoadCost">$0</span>
+                        </div>
+                        
+                        <div class="line-item">
+                            <div class="line-item-details">
+                                <span class="line-item-label">Labor - Dain</span>
+                                <span class="line-item-sublabel"><span id="dainHours">0</span> hrs @ $65/hr</span>
+                            </div>
+                            <span class="line-item-value" id="dainCost">$0</span>
+                        </div>
+                        
+                        <div class="line-item hidden" id="helperLine">
+                            <div class="line-item-details">
+                                <span class="line-item-label">Labor - Helper</span>
+                                <span class="line-item-sublabel"><span id="helperHours">0</span> hrs @ $19/hr</span>
+                            </div>
+                            <span class="line-item-value" id="helperCost">$0</span>
+                        </div>
+                        
+                        <div class="line-item">
+                            <div class="line-item-details">
+                                <span class="line-item-label">Equipment Rental</span>
+                            </div>
+                            <span class="line-item-value" id="equipmentCost">$0</span>
+                        </div>
+                        
+                        <div class="line-item">
+                            <div class="line-item-details">
+                                <span class="line-item-label">Overhead Allocation</span>
+                            </div>
+                            <span class="line-item-value" id="overheadCost">$0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="totals-section">
+                        <div class="total-row subtotal">
+                            <span>Subtotal (Cost)</span>
+                            <span id="subtotalCost">$0</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Profit Margin (20%)</span>
+                            <span id="profitAmount">$0</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Profit Analysis -->
+                    <div class="profit-card">
+                        <div class="profit-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Profit Analysis</h4>
+                        </div>
+                        
+                        <div class="profit-metrics">
+                            <div class="metric">
+                                <span class="metric-value" id="grossProfit">$0</span>
+                                <span class="metric-label">Gross Profit</span>
+                            </div>
+                            
+                            <div class="metric">
+                                <span class="metric-value" id="marginIndicator">0%</span>
+                                <span class="metric-label">Margin</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Helper Info -->
+                    <div class="helper-card" id="helperInfo">
+                        <div class="helper-header">
+                            <i class="fas fa-user-friends"></i>
+                            <h4>Helper Impact</h4>
+                        </div>
+                        <p>With a helper, you can complete jobs faster and take on more work. Each additional job generates approximately <strong>$700-900 profit</strong> after helper wages.</p>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="window.print()">
+                            <i class="fas fa-print"></i>
+                            Print Quote
+                        </button>
+                        
+                        <button class="action-btn" onclick="resetCalculator()">
+                            <i class="fas fa-redo"></i>
+                            New Quote
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Tips Card -->
+                <div class="card tips-card">
+                    <div class="card-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <h2>Pro Tips</h2>
+                    </div>
+                    
+                    <ul class="tips-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            Always verify material costs with suppliers before finalizing quotes
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            Prices valid for 48 hours (concrete costs fluctuate)
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            Minimum job size: $1,500 (protects your margins)
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            Complex jobs may require on-site visit for accurate estimate
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            Payment terms: 50% deposit, 50% on completion
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <span class="brand">Hammerhead Concrete</span> • Brownwood, TX • Transparent Pricing Since 2026
+        </footer>
+    </div>
+    
+    
+    <script>
+        // Job type selection
+        function selectJobType(element) {
+            var cards = document.querySelectorAll('.job-type-card');
+            for (var i = 0; i < cards.length; i++) {
+                cards[i].classList.remove('active');
+            }
+            element.classList.add('active');
+        }
+        
+        // Load saved costs from localStorage
+        function loadSavedCosts() {
+            var savedCosts = localStorage.getItem('hammerheadCosts');
+            if (savedCosts) {
+                var costs = JSON.parse(savedCosts);
+                document.getElementById('concreteCostPerYard').value = costs.concrete || 165;
+                document.getElementById('taxRate').value = costs.taxRate || 8.25;
+                document.getElementById('rebarCostPerFt').value = costs.rebar || 0.80;
+                document.getElementById('gravelCostPerTon').value = costs.gravel || 30;
+            }
+        }
+        
+        // Save costs to localStorage
+        function saveCosts() {
+            var costs = {
+                concrete: document.getElementById('concreteCostPerYard').value,
+                taxRate: document.getElementById('taxRate').value,
+                rebar: document.getElementById('rebarCostPerFt').value,
+                gravel: document.getElementById('gravelCostPerTon').value
+            };
+            localStorage.setItem('hammerheadCosts', JSON.stringify(costs));
+        }
+        
+        // Checkbox toggle
+        function toggleCheckbox(element, checkboxId) {
+            var checkbox = document.getElementById(checkboxId);
+            checkbox.checked = !checkbox.checked;
+            if (checkbox.checked) {
+                element.classList.add('active');
+            } else {
+                element.classList.remove('active');
+            }
+        }
+        
+        // Reset calculator
+        function resetCalculator() {
+            document.getElementById('squareFeet').value = '';
+            document.getElementById('results').classList.remove('show');
+            window.scrollTo(0, 0);
+        }
+        
+        // Main calculation function
+        function calculateEstimate() {
+            // Save current costs
+            saveCosts();
+            
+            // Get inputs
+            var jobType = document.querySelector('.job-type-card.active').dataset.value;
+            var squareFeet = parseFloat(document.getElementById('squareFeet').value) || 0;
+            var thickness = parseInt(document.getElementById('thickness').value);
+            var concretePsi = parseInt(document.getElementById('concretePsi').value);
+            var removal = document.getElementById('removal').checked;
+            var tightAccess = document.getElementById('tightAccess').checked;
+            var steepSlope = document.getElementById('steepSlope').checked;
+            var stamped = document.getElementById('stamped').checked;
+            var stained = document.getElementById('stained').checked;
+            var sealer = document.getElementById('sealer').checked;
+            var crewSize = parseInt(document.getElementById('crewSize').value);
+            
+            if (squareFeet <= 0) {
+                alert('Please enter a valid square footage');
+                return;
+            }
+            
+            // Get custom material costs
+            var concreteCostPerYard = parseFloat(document.getElementById('concreteCostPerYard').value) || 165;
+            var taxRate = parseFloat(document.getElementById('taxRate').value) || 8.25;
+            var rebarCostPerFt = parseFloat(document.getElementById('rebarCostPerFt').value) || 0.80;
+            var gravelCostPerTon = parseFloat(document.getElementById('gravelCostPerTon').value) || 30;
+            
+            // Base pricing with tax
+            var concreteBasePrice = concreteCostPerYard * (1 + taxRate / 100);
+            if (concretePsi === 5000) {
+                concreteBasePrice += 20; // Premium for 5000 PSI
+            }
+            
+            // Calculate concrete yards needed
+            var yardsExact = (squareFeet * thickness) / 324;
+            var yardsWithWaste = yardsExact * 1.1;
+            var yards = Math.ceil(yardsWithWaste * 10) / 10;
+            
+            // Material costs
+            var concreteCost = yards * concreteBasePrice;
+            
+            // Use manual overrides or calculate estimates
+            var useManual = document.getElementById('useManualOverrides').checked;
+            var formsLinearFeet, rebarLinearFeet;
+            
+            if (useManual) {
+                formsLinearFeet = parseFloat(document.getElementById('manualForms').value) || Math.sqrt(squareFeet) * 4;
+                rebarLinearFeet = parseFloat(document.getElementById('manualRebar').value) || squareFeet * 1.2;
+            } else {
+                formsLinearFeet = Math.sqrt(squareFeet) * 4;
+                rebarLinearFeet = squareFeet * 1.2;
+            }
+            
+            var rebarCost = rebarLinearFeet * rebarCostPerFt;
+            var gravelTons = Math.ceil(squareFeet * thickness / 150);
+            var gravelCost = gravelTons * gravelCostPerTon;
+            var formsCost = formsLinearFeet * 3;
+            var jointsLinearFeet = Math.sqrt(squareFeet) * 2;
+            var jointsCost = jointsLinearFeet * 0.75;
+            
+            // Add-on costs
+            var stampedCost = stamped ? squareFeet * 4.5 : 0;
+            var stainedCost = stained ? squareFeet * 2.5 : 0;
+            var sealerCost = sealer ? squareFeet * 0.45 : 0;
+            var removalCost = removal ? squareFeet * 1.5 : 0;
+            
+            // Short-load fee (orders under 6 yards)
+            var shortLoadFee = yards < 6 ? 200 : 0;
+            
+            // Labor calculations
+            var baseHours = squareFeet / 25;
+            var totalHours = baseHours;
+            
+            // Adjustments
+            if (stamped) totalHours *= 1.5;
+            if (tightAccess) totalHours *= 1.2;
+            if (steepSlope) totalHours *= 1.15;
+            if (removal) totalHours += 4;
+            
+            totalHours = Math.ceil(totalHours);
+            
+            var dainRate = 65;
+            var helperRate = 19;
+            
+            var dainHours, helperHours;
+            if (crewSize === 1) {
+                dainHours = totalHours;
+                helperHours = 0;
+            } else {
+                dainHours = Math.ceil(totalHours * 0.6);
+                helperHours = Math.ceil(totalHours * 0.6);
+            }
+            
+            var dainCost = dainHours * dainRate;
+            var helperCost = helperHours * helperRate;
+            
+            // Equipment rental
+            var equipmentDays = Math.ceil(totalHours / 10);
+            var equipmentCost = equipmentDays * 85;
+            
+            // Overhead allocation
+            var overheadPerJob = crewSize === 1 ? 700 : 900;
+            
+            // Subtotal
+            var materialsCost = concreteCost + rebarCost + gravelCost + formsCost + jointsCost + 
+                                 stampedCost + stainedCost + sealerCost + removalCost + shortLoadFee;
+            var laborCost = dainCost + helperCost;
+            var subtotalCost = materialsCost + laborCost + equipmentCost + overheadPerJob;
+            
+            // Profit
+            var profitAmount = subtotalCost * 0.20;
+            
+            // Complexity adjustments
+            var complexityMultiplier = 1;
+            if (tightAccess) complexityMultiplier += 0.15;
+            if (steepSlope) complexityMultiplier += 0.10;
+            
+            var totalPrice = (subtotalCost + profitAmount) * complexityMultiplier;
+            var grossProfit = totalPrice - subtotalCost;
+            var marginPercent = (grossProfit / totalPrice * 100).toFixed(1);
+            var pricePerSqft = (totalPrice / squareFeet).toFixed(2);
+            
+            // Update display
+            document.getElementById('yardsDisplay').textContent = yards.toFixed(1);
+            document.getElementById('concretePriceDisplay').textContent = Math.round(concreteBasePrice);
+            document.getElementById('concreteCost').textContent = '$' + Math.round(concreteCost).toLocaleString();
+            document.getElementById('rebarCost').textContent = '$' + Math.round(rebarCost).toLocaleString();
+            document.getElementById('gravelCost').textContent = '$' + Math.round(gravelCost).toLocaleString();
+            document.getElementById('formsCost').textContent = '$' + Math.round(formsCost).toLocaleString();
+            document.getElementById('jointsCost').textContent = '$' + Math.round(jointsCost).toLocaleString();
+            
+            // Update sublabels for forms and rebar to show if manual
+            var useManual = document.getElementById('useManualOverrides').checked;
+            document.getElementById('formsSublabel').textContent = useManual ? Math.round(formsLinearFeet) + ' ft (manual)' : Math.round(formsLinearFeet) + ' ft (estimated)';
+            document.getElementById('rebarSublabel').textContent = useManual ? Math.round(rebarLinearFeet) + ' ft (manual)' : Math.round(rebarLinearFeet) + ' ft (estimated)';
+            
+            // Optional items
+            var stampedLine = document.getElementById('stampedLine');
+            stampedLine.classList.toggle('hidden', !stamped);
+            document.getElementById('stampedCost').textContent = '$' + Math.round(stampedCost).toLocaleString();
+            
+            var stainedLine = document.getElementById('stainedLine');
+            stainedLine.classList.toggle('hidden', !stained);
+            document.getElementById('stainedCost').textContent = '$' + Math.round(stainedCost).toLocaleString();
+            
+            var sealerLine = document.getElementById('sealerLine');
+            sealerLine.classList.toggle('hidden', !sealer);
+            document.getElementById('sealerCost').textContent = '$' + Math.round(sealerCost).toLocaleString();
+            
+            var removalLine = document.getElementById('removalLine');
+            removalLine.classList.toggle('hidden', !removal);
+            document.getElementById('removalCost').textContent = '$' + Math.round(removalCost).toLocaleString();
+            
+            var shortLoadLine = document.getElementById('shortLoadLine');
+            shortLoadLine.classList.toggle('hidden', shortLoadFee === 0);
+            document.getElementById('shortLoadCost').textContent = '$' + Math.round(shortLoadFee).toLocaleString();
+            
+            document.getElementById('dainHours').textContent = dainHours;
+            document.getElementById('dainCost').textContent = '$' + Math.round(dainCost).toLocaleString();
+            
+            var helperLine = document.getElementById('helperLine');
+            helperLine.classList.toggle('hidden', crewSize === 1);
+            document.getElementById('helperHours').textContent = helperHours;
+            document.getElementById('helperCost').textContent = '$' + Math.round(helperCost).toLocaleString();
+            
+            var helperInfo = document.getElementById('helperInfo');
+            helperInfo.classList.toggle('show', crewSize === 2);
+            
+            document.getElementById('equipmentCost').textContent = '$' + Math.round(equipmentCost).toLocaleString();
+            document.getElementById('overheadCost').textContent = '$' + Math.round(overheadPerJob).toLocaleString();
+            document.getElementById('subtotalCost').textContent = '$' + Math.round(subtotalCost).toLocaleString();
+            document.getElementById('profitAmount').textContent = '$' + Math.round(profitAmount).toLocaleString();
+            document.getElementById('totalPrice').textContent = '$' + Math.round(totalPrice).toLocaleString();
+            document.getElementById('grossProfit').textContent = '$' + Math.round(grossProfit).toLocaleString();
+            document.getElementById('pricePerSqft').textContent = pricePerSqft;
+            
+            // Margin indicator styling
+            var marginEl = document.getElementById('marginIndicator');
+            marginEl.textContent = marginPercent + '%';
+            marginEl.className = 'metric-value';
+            if (marginPercent >= 20) {
+                marginEl.style.color = 'var(--success)';
+            } else if (marginPercent >= 15) {
+                marginEl.style.color = 'var(--warning)';
+            } else {
+                marginEl.style.color = 'var(--danger)';
+            }
+            
+            // Show results
+            document.getElementById('results').classList.add('show');
+            
+            // Scroll to results on mobile
+            if (window.innerWidth <= 968) {
+                document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        // Load saved costs on page load
+        window.addEventListener('load', function() {
+            loadSavedCosts();
+            
+            // Set up checkbox event listeners
+            var checkboxes = document.querySelectorAll('.checkbox-card input[type="checkbox"]');
+            for (var i = 0; i < checkboxes.length; i++) {
+                checkboxes[i].addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var card = this.closest('.checkbox-card');
+                    if (this.checked) {
+                        card.classList.add('active');
+                    } else {
+                        card.classList.remove('active');
+                    }
+                    
+                    // Handle manual overrides toggle
+                    if (this.id === 'useManualOverrides') {
+                        var overrideFields = document.getElementById('manualOverrideFields');
+                        if (this.checked) {
+                            overrideFields.style.opacity = '1';
+                            overrideFields.style.pointerEvents = 'auto';
+                            updateManualPlaceholders();
+                        } else {
+                            overrideFields.style.opacity = '0.5';
+                            overrideFields.style.pointerEvents = 'none';
+                        }
+                    }
+                });
+            }
+            
+            // Update placeholders when square footage changes
+            document.getElementById('squareFeet').addEventListener('input', function() {
+                if (document.getElementById('useManualOverrides').checked) {
+                    updateManualPlaceholders();
+                }
+            });
+        });
+        
+        // Update manual override placeholders with estimated values
+        function updateManualPlaceholders() {
+            var squareFeet = parseFloat(document.getElementById('squareFeet').value) || 0;
+            if (squareFeet > 0) {
+                var estimatedForms = Math.round(Math.sqrt(squareFeet) * 4);
+                var estimatedRebar = Math.round(squareFeet * 1.2);
+                document.getElementById('manualForms').placeholder = 'Est: ' + estimatedForms;
+                document.getElementById('manualRebar').placeholder = 'Est: ' + estimatedRebar;
+            }
+        }
+    </script>
+</body>
+</html>
